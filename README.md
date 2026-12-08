@@ -21,7 +21,7 @@ Claude Code 에서 `hq@synced` (1 의 claude.ai 설치) 와 `hq@nodemill` (개�
 
 ## 개발자 메모
 
-- 이 레포 (`nodemill-ai/hq-plugin`) 가 플러그인 **원본** 이다 (hq 레포에는 없다). 바꾸면 commit · push → 자동 동기화. 올리기 전 검사 (`scripts/check.sh`) 는 pre-push 훅이 돌린다 — clone 뒤 한 번 `git config core.hooksPath .githooks`. 스킬 작성 규칙은 rule `.claude/rules/skills.md`.
+- 이 레포 (`nodemill-ai/hq-plugin`) 가 플러그인 **원본** 이다 (hq 레포에는 없다). 바꾸면 commit · push → 자동 동기화. 올리기 전 검사 (`scripts/check.sh`) 는 pre-push 훅이 돌린다 — clone 뒤 한 번 `git config core.hooksPath .githooks`. 규칙은 `CLAUDE.md § 규칙` (버전 올리기 등) · 스킬 작성은 rule `.claude/rules/skills.md`.
 - 개발 Mac 설치: `claude plugin marketplace add nodemill-ai/hq-plugin` → `claude plugin install hq@nodemill` (nodemill 하네스 레포의 `scripts/new-mac/setup.sh` 가 한다) → 새 세션에서 `/mcp` → `plugin:hq:hq` Google 로그인 1회. 최신으로 올리기 = `claude plugin marketplace update nodemill` → `claude plugin update hq@nodemill` (자동 동기화는 claude.ai 설치에만 해당한다).
 - 로컬 검토: `claude --plugin-dir ./plugin` (이 세션만). `/plugin marketplace add <이 레포 경로>` 는 쓰지 않는다 — 이미 있는 `nodemill` 마켓플레이스가 그 폴더를 가리키게 바뀌어 이 Mac 의 모든 세션이 검토본을 읽는다 (되돌리기 = `claude plugin marketplace add nodemill-ai/hq-plugin`).
 - 로컬 dev 서버 (`hq` 레포 `pnpm dev`) 에 붙이려면 플러그인 대신: `claude mcp add --transport http hq-local http://localhost:3000/api/mcp` → `/mcp` 로그인 (dev DB 구성원의 Google 계정 · OAuth). 스크립트 · curl 은 개인 키 (`pnpm mcp:issue-key <email>` → `Authorization: Bearer hq_…`) — 두 방식을 `/api/mcp` 가 모두 받는다.

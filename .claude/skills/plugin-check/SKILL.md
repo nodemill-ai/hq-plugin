@@ -7,7 +7,7 @@ origin: nodemill (2026-12-08 · hq-plugin `CLAUDE.md` 의 검증 절과 버전 �
 # 플러그인 검사 · 로컬 검토 · 배포
 
 ## 검사와 로컬 검토
-- 올리기 전 검사 = `scripts/check.sh`. push 하면 `.githooks/pre-push` 가 돌리고 실패하면 push 를 막는다. 새로 clone 한 곳에서는 `git config core.hooksPath .githooks` 를 한 번 해야 훅이 돈다. 이 레포의 worktree 는 메인 체크아웃의 git 설정을 함께 쓰므로 다시 하지 않아도 된다. `scripts/check-skills.py` 를 고치면 `python3 scripts/check-skills.test.py` 도 돌린다.
+- push 전 검사 = `scripts/check.sh`. push 하면 `.githooks/pre-push` 가 돌리고 실패하면 push 를 막는다. 새로 clone 한 곳에서는 `git config core.hooksPath .githooks` 를 한 번 해야 훅이 돈다. 이 레포의 worktree 는 메인 체크아웃의 git 설정을 함께 쓰므로 다시 하지 않아도 된다. `scripts/check-skills.py` 를 고치면 `python3 scripts/check-skills.test.py` 도 돌린다.
 - 로컬 검토는 `claude --plugin-dir ./plugin` 으로 그 세션에서만 한다. 레포 폴더를 `/plugin marketplace add <경로>` 로 추가하지 않는다 — 이 Mac 에 이 레포를 등록해 둔 `nodemill` 마켓플레이스가 그 폴더를 가리키게 바뀌어 모든 세션이 검토본을 읽는다 (되돌리기 = `plugin/README.md § 개발자 메모`).
 
 ## 버전을 올린 뒤

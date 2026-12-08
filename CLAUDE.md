@@ -7,7 +7,7 @@ nodemill hq 업무툴의 Claude 플러그인 **원본** 이자 공개 마켓플�
 - `.mcp.json` 은 프로덕션 `https://hq.nodemill.ai/api/mcp` 만, 헤더 없음 (OAuth). 로컬 dev 서버 연결은 `plugin/README.md § 개발자 메모`.
 
 ## 검증
-- `scripts/check.sh` = 소개문 · 본문 · 프런트매터 검사 (`scripts/check-skills.py` — 한도는 rule `.claude/rules/skills.md` · 프런트매터 키는 `name` · `description` · `license` · `compatibility` · `metadata` · `allowed-tools` 만 (claude.ai 가 그 외 키를 거부)) → `claude plugin validate plugin` → `claude plugin validate .`. push 하면 `.githooks/pre-push` 가 돌리고 실패하면 push 를 막는다 — clone 마다 한 번 `git config core.hooksPath .githooks` (worktree 는 따로 필요 없다). 검사 자체의 시험 = `python3 scripts/check-skills.test.py`.
+- `scripts/check.sh` = 소개문 · 본문 · 프런트매터 검사 (`scripts/check-skills.py` — 한도는 rule `.claude/rules/skills.md`) → `claude plugin validate plugin` → `claude plugin validate .`. push 하면 `.githooks/pre-push` 가 돌리고 실패하면 push 를 막는다 — clone 마다 한 번 `git config core.hooksPath .githooks` (worktree 는 따로 필요 없다). 검사 자체의 시험 = `python3 scripts/check-skills.test.py`.
 - 로컬 검토: `claude --plugin-dir ./plugin`. 로컬 경로를 마켓플레이스로 추가하지 않는다 (이 Mac 의 `hq@nodemill` 이 그 폴더를 가리키게 바뀐다 · 되돌리기는 `plugin/README.md § 개발자 메모`).
 
 ## 규칙

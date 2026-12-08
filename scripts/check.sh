@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 올리기 전 검사 — 스킬 · 플러그인 소개문 검사 (scripts/check-skills.py) → claude plugin validate (플러그인 · 마켓플레이스).
-# pre-push 훅이 돌린다. 규칙 원문 = CLAUDE.md § 스킬 작성.
+# pre-push 훅이 돌린다. 규칙 원문 = .claude/rules/skills.md.
 set -uo pipefail
 here="${BASH_SOURCE[0]%/*}"
 [ "$here" = "${BASH_SOURCE[0]}" ] && here=.

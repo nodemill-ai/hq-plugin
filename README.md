@@ -11,13 +11,13 @@ nodemill 사내 업무툴 **hq** 를 Claude 에서 쓴다. 들어 있는 것: �
 3. 플러그인의 **커넥터 (Connectors)** 탭 → `hq` **연결**. "커스텀 커넥터 추가" 대화상자가 뜨면 **그대로 두고** (인증 = 지금 로그인 (감지됨) · OAuth 클라이언트 = Claude 의 게시된 ID 사용 (감지됨) · 요청 헤더 없음) 아래의 **추가** → hq 의 Google 로그인 → **연결 허용** 화면에서 "돌아갈 주소" 가 `claude.ai` 인지 확인하고 **허용**.
 4. 확인: 새 채팅에서 "오늘 뭐 해야 돼" → 브리핑.
 
-같은 계정의 **Claude Code** 에는 다음 세션부터 `hq@synced` 로 자동 동기화된다 (`/reload-plugins` 또는 재시작). 처음 hq 도구를 부를 때 (또는 `/mcp` 에서 `plugin:hq:hq` 선택) 브라우저가 열리고 같은 Google 로그인 → 허용 화면 (돌아갈 주소 = `localhost`, 이 컴퓨터의 Claude Code 가 요청한 것) → connected · 도구 60개.
+같은 계정의 **Claude Code** 에는 다음 세션부터 `hq@synced` 로 자동 동기화된다 (`/reload-plugins` 또는 재시작). 처음 hq 도구를 부를 때 (또는 `/mcp` 에서 `plugin:hq:hq` 선택) 브라우저가 열리고 같은 Google 로그인 → 허용 화면 (돌아갈 주소 = `localhost`, 이 컴퓨터의 Claude Code 가 요청한 것) → connected.
 
 업데이트는 플러그인 화면의 **업데이트 확인** (자동 동기화를 켰으면 자동). 연결을 끊으려면 Connectors 탭에서 로그아웃 (Code 는 `/mcp` › Clear authentication). hq 에서 구성원을 비활성화하면 그 사람의 연결은 다음 요청부터 바로 거부된다.
 
 ## 2. 하지 말 것 (중복 주의)
 
-Claude Code 에서 `hq@synced` (1 의 claude.ai 설치) 와 `hq@nodemill` (개발 Mac 설치 · 아래) 이 함께 있으면 겹칠 수 있다. 2026-10-30 에는 hq 서버가 두 벌 (도구 120개) 떴고, 2.1.332 설정 설명은 같은 이름이면 직접 설치한 쪽이 우선한다고 적는다 (다시 겹쳐 본 적은 없다). 겹친 것 같으면 **Claude Code 에서만** 하나를 끈다 — claude.ai 의 설치는 Desktop · 웹이 쓰므로 그대로 둔다. 구성원은 1 만 쓴다.
+Claude Code 에서 `hq@synced` (1 의 claude.ai 설치) 와 `hq@nodemill` (개발 Mac 설치 · 아래) 이 함께 있으면 겹칠 수 있다. 2026-10-30 에는 hq 서버가 두 벌 (도구 120개) 떴고, 2.1.332 설정 설명은 같은 이름이면 직접 설치한 쪽이 우선한다고 적는다 (다시 겹쳐 본 적은 없다). 겹친 것 같으면 **Claude Code 에서만** `hq@synced` 를 끈다 (개발 Mac 은 `hq@nodemill` 을 남긴다) — claude.ai 의 설치는 Desktop · 웹이 쓰므로 그대로 둔다. 구성원은 1 만 쓴다.
 
 ## 개발자 메모
 

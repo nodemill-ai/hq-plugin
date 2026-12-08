@@ -33,7 +33,7 @@ nodemill 사내 업무툴 **hq** 를 Claude 에서 쓴다. 연결은 hq Google �
 
 ## 2. 하지 말 것 (중복 주의)
 
-Claude Code 에서 `hq@synced` (1 의 claude.ai 설치) 와 `hq@nodemill` (개발 Mac 설치 · 아래) 이 함께 있으면 겹칠 수 있다. 2026-10-30 에는 hq 서버가 두 벌 (도구 120개) 떴고, 2.1.332 설정 설명은 같은 이름이면 직접 설치한 쪽이 우선한다고 적는다 (다시 겹쳐 본 적은 없다). 겹친 것 같으면 **Claude Code 에서만** 하나를 끈다 — claude.ai 의 설치는 Desktop · 웹이 쓰므로 그대로 둔다. 구성원은 1 만 쓴다.
+Claude Code 에서 `hq@synced` (1 의 claude.ai 설치) 와 `hq@nodemill` (개발 Mac 설치 · 아래) 이 함께 있으면 겹칠 수 있다. 2026-10-30 에는 hq 서버가 두 벌 (도구 120개) 떴고, 2.1.332 설정 설명은 같은 이름이면 직접 설치한 쪽이 우선한다고 적는다 (다시 겹쳐 본 적은 없다). 겹친 것 같으면 **Claude Code 에서만** `hq@synced` 를 끈다 (개발 Mac 은 `hq@nodemill` 을 남긴다) — claude.ai 의 설치는 Desktop · 웹이 쓰므로 그대로 둔다. 구성원은 1 만 쓴다.
 
 ## 개발자 메모
 

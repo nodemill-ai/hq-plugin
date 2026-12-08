@@ -50,7 +50,7 @@ class CheckSkills(unittest.TestCase):
         self.assertEqual(code, 1, out)
         fails = [l for l in out.splitlines() if l.startswith("FAIL")]
         self.assertTrue(any(needle in l for l in fails), out)
-        self.assertTrue(all("CLAUDE.md § 스킬 작성" in l for l in fails), out)
+        self.assertTrue(all(".claude/rules/skills.md" in l for l in fails), out)
 
     # 지킨 사본
     def test_good_passes(self):

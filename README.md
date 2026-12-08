@@ -1,6 +1,6 @@
 # hq 플러그인
 
-nodemill 사내 업무툴 **hq** 를 Claude 에서 쓴다. 들어 있는 것: 스킬 10개 (`briefing` · `task` · `roadmap` · `parking` · `meeting` · `schedule` · `wiki` · `file` · `cost` · `help`) + HQ MCP 서버 연결 (태스크 · epic · 로드맵 · 보류함 · 사일로 · 고객사 · 댓글 · 확인 요청 · 링크 · 알림 · 브리핑 · 검색 · 위키 · 공유 드라이브 · 미팅 (조회 · 노트 · 안건 · 회의록 쓰기) · 일정 조회 · 비용). 위키는 "위키에 올려" (hq 가 위키 레포에 커밋) · "위키에서 ~ 찾아봐", 파일은 "드라이브에 올려" (업로드는 **Google Drive 커넥터** — 따로 연결해 둔다) · "~ 파일 찾아줘", 보류함은 "보류함에 넣어 — 조건 …", 비용은 "11월 14일 회식 법카" (기록 — 증빙은 hq 웹에서) · "AWS 지난달 얼마였지". 연결은 **hq Google 로그인 1회** (OAuth) 이고, 모든 호출은 로그인한 구성원 본인 자격으로 기록된다. 키 복사 · 커넥터 수동 추가 · ZIP 업로드가 없다.
+nodemill 사내 업무툴 **hq** 를 Claude 에서 쓴다. 들어 있는 것: 스킬 (`briefing` · `task` · `roadmap` · `parking` · `meeting` · `schedule` · `wiki` · `file` · `cost` · `help`) + HQ MCP 서버 연결 (태스크 · epic · 로드맵 · 보류함 · 사일로 · 고객사 · 댓글 · 확인 요청 · 링크 · 알림 · 브리핑 · 검색 · 위키 · 공유 드라이브 · 미팅 (조회 · 노트 · 안건 · 회의록 쓰기) · 일정 조회 · 비용). 위키는 "위키에 올려" (hq 가 위키 레포에 커밋) · "위키에서 ~ 찾아봐", 파일은 "드라이브에 올려" (업로드는 **Google Drive 커넥터** — 따로 연결해 둔다) · "~ 파일 찾아줘", 보류함은 "보류함에 넣어 — 조건 …", 비용은 "11월 14일 회식 법카" (기록 — 증빙은 hq 웹에서) · "AWS 지난달 얼마였지". 연결은 **hq Google 로그인 1회** (OAuth) 이고, 모든 호출은 로그인한 구성원 본인 자격으로 기록된다. 키 복사 · 커넥터 수동 추가 · ZIP 업로드가 없다.
 
 전제: hq 구성원으로 등록된 Google 계정 · claude.ai 유료 플랜 (Pro 이상). GitHub 계정은 필요 없다 — 이 플러그인은 **공개 레포** `nodemill-ai/hq-plugin` 에서 받는다 (스킬 · 서버 주소 · 이 문서뿐, 비밀 없음. 서버는 로그인한 구성원에게만 응답한다).
 
@@ -21,10 +21,10 @@ Claude Code 에서 `hq@synced` (1 의 claude.ai 설치) 와 `hq@nodemill` (개�
 
 ## 개발자 메모
 
-- 이 레포 (`nodemill-ai/hq-plugin`) 가 플러그인 **원본** 이다 (hq 레포에는 없다). 바꾸면 commit · push → 자동 동기화. 올리기 전 검사 (`scripts/check.sh`) 는 pre-push 훅이 돌린다 — clone 뒤 한 번 `git config core.hooksPath .githooks`. 규칙은 루트 `CLAUDE.md`.
+- 이 레포 (`nodemill-ai/hq-plugin`) 가 플러그인 **원본** 이다 (hq 레포에는 없다). 바꾸면 commit · push → 자동 동기화. 올리기 전 검사 (`scripts/check.sh`) 는 pre-push 훅이 돌린다 — clone 뒤 한 번 `git config core.hooksPath .githooks`. 스킬 작성 규칙은 rule `.claude/rules/skills.md`.
 - 개발 Mac 설치: `claude plugin marketplace add nodemill-ai/hq-plugin` → `claude plugin install hq@nodemill` (nodemill 하네스 레포의 `scripts/new-mac/setup.sh` 가 한다) → 새 세션에서 `/mcp` → `plugin:hq:hq` Google 로그인 1회. 최신으로 올리기 = `claude plugin marketplace update nodemill` → `claude plugin update hq@nodemill` (자동 동기화는 claude.ai 설치에만 해당한다).
 - 로컬 검토: `claude --plugin-dir ./plugin` (이 세션만). `/plugin marketplace add <이 레포 경로>` 는 쓰지 않는다 — 이미 있는 `nodemill` 마켓플레이스가 그 폴더를 가리키게 바뀌어 이 Mac 의 모든 세션이 검토본을 읽는다 (되돌리기 = `claude plugin marketplace add nodemill-ai/hq-plugin`).
 - 로컬 dev 서버 (`hq` 레포 `pnpm dev`) 에 붙이려면 플러그인 대신: `claude mcp add --transport http hq-local http://localhost:3000/api/mcp` → `/mcp` 로그인 (dev DB 구성원의 Google 계정 · OAuth). 스크립트 · curl 은 개인 키 (`pnpm mcp:issue-key <email>` → `Authorization: Bearer hq_…`) — 두 방식을 `/api/mcp` 가 모두 받는다.
-- 스킬 프런트매터는 `name` · `description` (+ `license` · `compatibility` · `metadata` · `allowed-tools`) 만 — claude.ai 가 그 외 필드를 거부한다. `scripts/check.sh` 가 검사한다.
+- 스킬 프런트매터 키는 claude.ai 가 받는 것만 (목록 = `scripts/check-skills.py` `ALLOWED_KEYS` · `scripts/check.sh` 가 검사한다).
 - 비공개 레포 (`jaewan-nodemill/hq`) 를 마켓플레이스로 직접 추가하는 건 **추가하는 사람의 GitHub 계정에 그 레포 권한이 있을 때만** 된다 (Claude GitHub App 연결) — 그래서 공개 레포를 쓴다 (claude.com/docs/plugins/overview, 2026-10-30).
 - OAuth 디스커버리 · 토큰 경로는 hq 레포 `.claude/rules/auth.md` (`/api/mcp` · `/.well-known/*` · `/consent`).

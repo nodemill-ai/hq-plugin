@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""스킬 · 플러그인 소개문 검사 — check.sh (pre-push) 가 부른다. 규칙 원문 = CLAUDE.md § 스킬 작성.
+"""스킬 · 플러그인 소개문 검사 — check.sh (pre-push) 가 부른다. 규칙 원문 = .claude/rules/skills.md.
 
 python3 scripts/check-skills.py [레포 루트]   → 어긴 것마다 FAIL 한 줄 · 하나라도 있으면 exit 1
 글자 수는 유니코드 글자로 센다 (BSD awk length 는 한글을 바이트로 센다).
@@ -16,7 +16,7 @@ DESC_MAX = 140          # 스킬 소개문 — 10개 × 140 = 1,400 (지금 합�
 PHRASES = (3, 4)        # 사용자가 할 말 (따옴표 문구) 개수
 BODY_MAX = 5500         # SKILL.md 본문 — compaction 뒤 스킬당 앞 5,000 토큰만 남는다 (약 0.86 토큰/자)
 PLUGIN_DESC_MAX = 100   # plugin.json · marketplace.json 플러그인 소개문
-RULE = " — 작성 규칙 = CLAUDE.md § 스킬 작성"
+RULE = " — 작성 규칙 = .claude/rules/skills.md"
 
 # listTasks · create_event — 경계는 ASCII 로 본다 (\b 는 한글도 글자로 쳐서 'getBriefing으로' 를 놓친다)
 TOOL_NAME = re.compile(r"(?<![A-Za-z0-9_])(?:[a-z]+[A-Z][A-Za-z0-9]*|[a-z0-9]+_[a-z0-9_]+)(?![A-Za-z0-9_])")

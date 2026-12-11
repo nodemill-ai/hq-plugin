@@ -18,7 +18,7 @@ description: hq 의 오늘 할 일 · 지난 일 · 알림 · 팀 진행을 모�
 2. 총평 한 줄 — `todayCount` = 지난 일 + 오늘 마감 + 확인 요청 ("오늘 볼 것 4건 — 6일 지난 계약서 보완이 가장 급합니다").
 3. 액션 2~3개 제안 — 사용자가 고른 뒤 실행:
    - 지난 일 · 오늘 마감 → `changeTaskStatus` done 또는 `updateTask { dueDate }`
-   - 확인 요청 → 내용을 보여 주고 "확인했음" = `acknowledgeRequest { commentId }` · 답을 달면 `acknowledgeRequest { commentId, reply }` (`reply` = 따옴표로 준 문장은 그대로 바로 · 요지만 말했으면 「공통 (글)」 대로 쓴 답을 보이고 확인 뒤)
+   - 확인 요청 (기한 `dueDate` 가 있으면 함께) → 내용을 보여 주고 "확인했음" = `acknowledgeRequest { commentId }` · 일로 넘기면 `task` 스킬의 태스크로 만들기 (`createTask` 의 `fromCommentId`) · 답을 달면 `acknowledgeRequest { commentId, reply }` (`reply` = 따옴표로 준 문장은 그대로 바로 · 요지만 말했으면 「공통 (글)」 대로 쓴 답을 보이고 확인 뒤)
    - 날짜 미정 → 날짜를 묻고 `updateTask { taskId, dueDate }`
    - 다 봤으면 → `markNotificationsRead { all: true }`
    - 새 일 · 확인 요청 보내기 → `task` 스킬

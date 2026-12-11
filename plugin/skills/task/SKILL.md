@@ -32,10 +32,8 @@ description: hq 태스크를 만들고 조회하고 고치고 댓글 · 확인 �
 - 따옴표로 준 문장 = 한 글자도 바꾸지 않고 바로: `getTaskByKey` → `addComment { taskId, body }` (만든 사람 · 담당에게 알림).
 - 요지만 말했으면 = `getTaskByKey` (제목 · 설명이 맥락) → § 글 쓰기대로 쓴 본문을 보이고 "이렇게 달까요?" → 좋다고 하면 `addComment` · 고치라고 하면 고친 본문을 다시 보인다.
 
-## 확인 요청 — "HQ-12 대표님한테 확인 요청해 줘 — …" · "확인했다고 해 줘" · "내가 보낸 요청 확인됐어?"
-- 보내기: `getTaskByKey` → 받을 사람 = `listMembers { activeOnly: true }` 의 id (이름 · 직책 · 여러 명 가능 · 나는 빼고) → 확인 한 줄 ("HQ-0012 에 대표 · 홍길동에게 확인 요청을 보낼까요?") + 그 아래 본문 (따옴표면 그대로 · 요지면 § 글 쓰기대로 쓴 것) → `addComment { taskId, body, requestTo: [id…] }`. 무엇을 · 왜 확인해 달라는지는 본문에 담는다.
-- 확인: `listRequests` 의 받은 것에서 그 요청 (`commentId`) 을 찾아 → `acknowledgeRequest { commentId }` · 답을 함께 말했으면 `reply` — 따옴표면 그대로 바로 · 요지면 쓴 답을 보이고 확인 뒤.
-- 조회: `listRequests` → 보낸 것은 사람별 확인 여부 ("2명 중 1명 확인 · 홍길동 아직 · 3일 전 요청"). 확인 취소 · 요청 취소는 hq 웹에서만 된다고 안내한다.
+## 확인 요청 — "HQ-12 대표님한테 확인 요청해 줘 — …" · "확인했다고 해 줘" · "그 요청 태스크로 만들어" · "내가 보낸 요청 확인됐어?"
+- 절차 = `references/확인-요청.md` (먼저 읽는다). 보내기 = `addComment { taskId, body, requestTo, requestDue? }` · 끝내기 셋 = 확인만 `acknowledgeRequest { commentId }` · 답하고 끝내기 `+ reply` · 태스크로 만들기 `createTask { …, fromCommentId }` (§ 만들기 확인 한 줄 거침) · 조회 = `listRequests`.
 
 ## 상태 — "시작했어" · "검토 올렸어" · "끝났어"
 - `changeTaskStatus` doing · review · done. 날짜는 상태가 맞춘다 — 따로 `updateTask` 하지 않는다. 다른 사람이 바꾸면 만든 사람에게 상태 변경 알림이 간다.

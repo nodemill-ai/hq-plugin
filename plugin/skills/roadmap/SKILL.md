@@ -19,10 +19,11 @@ description: hq 로드맵을 짜고 에픽을 배치하고 진행을 본다. "�
 - 넣기 `updateEpic { epicId, roadmapId }` · 빼기 `roadmapId: null` · 기간 `startDate` · `endDate` (`null` = 비움).
 - 다른 사일로 = INVALID (그대로 알림) · 닫힌 로드맵 = INVALID → "다시 열까요?" 뒤 `reopenRoadmap`.
 - 로드맵 자체 = `updateRoadmap`. 에픽이 로드맵 끝보다 늦으면 한 줄 짚는다.
+- 에픽 없이 로드맵에 바로 = 개별 태스크: `updateTask { taskId, roadmapId }` (에픽에 있던 태스크면 `epicId: null` 함께). 웹에서는 로드맵의 에픽들 아래 「개별 태스크」 줄에 모인다.
 
 ## 진행 — "로드맵 진행 어때"
 1. `listRoadmaps` → 한 줄씩 `ERP 1.0 — 2026-11-10 ~ 2027-03-31 · 에픽 1/4 · 태스크 7/23` (+ "지연" · "계획 없음").
-2. 지연 · 특정 로드맵 → `getRoadmap { roadmapId }` → 지연 에픽 · 실제가 계획보다 늦는 에픽 · 기간 없는 에픽만 짚는다.
+2. 지연 · 특정 로드맵 → `getRoadmap { roadmapId }` (`tasks` = 개별 태스크 · 진행률에 포함) → 지연 에픽 · 실제가 계획보다 늦는 에픽 · 기간 없는 에픽 · 마감 지난 개별 태스크만 짚는다.
 3. 액션 1~3개 제안 (기간 조정 · 상태 변경 · 담당 확인).
 
 ## 닫기

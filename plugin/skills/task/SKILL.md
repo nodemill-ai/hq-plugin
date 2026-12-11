@@ -5,14 +5,14 @@ description: hq 태스크를 만들고 조회하고 고치고 댓글 · 확인 �
 
 # hq 태스크
 
-사일로 → 로드맵 → 에픽 → 태스크 (`todo · doing · review · done`).
+사일로 → 로드맵 → 에픽 → 태스크 (`todo · doing · review · done`). 에픽 없이 로드맵에 바로 속한 태스크 = **개별 태스크** (`roadmapId`).
 
 ## 만들기
 1. 말에서 뽑는다: 제목 · 사일로 · 담당 · 마감 (+ 에픽 · 고객사 · 시작일 · 설명 — 있을 때만). 설명은 § 글 쓰기대로 (액션 아이템 목록).
 2. id 조회 (1회씩): `listSilos` · `listMembers { activeOnly: true }` (이름 또는 직책 `title` · 나 = `me: true` 행) · `listEpics` · 회사 이름이 나오면 `listCustomers` (표기 그대로 — "가나" → "가나금속" · 목록에 없으면 `customer` 를 넣지 않는다).
 3. 빠진 값은 추천을 채운다: 사일로 = 말에 나온 영역 · 고객사 · 같은 주제 태스크의 사일로 / 담당 = 이름 · 직책이 나오면 그 사람, 아니면 본인 (`me` 행 — 누구냐고 묻지 않는다) / 마감 = 근거 있는 것 하나 — 말의 기간 계산 ("이번 주" = 금요일) · 관련 에픽 · 로드맵의 계획 끝 · 미팅 날짜 (다음 주간 미팅 전) · 태스크 크기 (잡일 · 연락 · 확인 = 1~3일 · 문서 · 개발 = 1~2주), 근거가 없으면 "마감 미정 (담당이 정함)" / 에픽 = 제목이 기존 에픽과 겹치면 그 에픽 (크기는 아래 「에픽으로 묶기」).
 4. **확인 한 줄** — 실제 날짜로: "HQ 사일로 · 담당 홍길동 · 마감 2026-11-10 (추천 · 다음 미팅 전) — 이대로 만들까요? (바꿀 것만 말해 주세요)". 추천한 값은 "(추천)" 표시 · 마감 추천은 "(추천 · 근거 한 단어)". 사용자가 마감을 말하지 않았으면 이 한 줄에서 반드시 묻는다. 사용자가 전부 말했어도 이 한 줄은 거치고, 값을 바꾸면 고친 한 줄을 다시 보인다. "다음 금요일" 처럼 두 날짜로 읽히면 확인 한 줄에 둘 다 적어 고르게 한다. 설명을 썼으면 확인 한 줄 아래에 그 설명 본문을 그대로 보인다 (확인은 한 번).
-5. "ㅇㅇ · 좋아 · 그렇게" → `createTask { title, siloId, assigneeId, dueDate | duePending: true, epicId?, customer?, startDate?, description? }`.
+5. "ㅇㅇ · 좋아 · 그렇게" → `createTask { title, siloId, assigneeId, dueDate | duePending: true, epicId? | roadmapId?, customer?, startDate?, description? }`.
 6. 보고: `HQ-0042 — 제목 / 사일로 / 담당 / 마감` 한 줄.
 
 ## 에픽으로 묶기
@@ -20,9 +20,10 @@ description: hq 태스크를 만들고 조회하고 고치고 댓글 · 확인 �
 - 기존 에픽에 붙이기 전에 `listEpics` 의 `progress.total` 로 현재 개수를 본다. 8개쯤 넘거나 주제가 달라지면 붙이지 않고 새 에픽을 제안한다 (같은 로드맵 아래 하나 더).
 - 새 에픽: `createEpic { siloId, name, roadmapId?, startDate?, endDate? }` — 확인 한 줄 뒤.
 - 넓은 요청을 쪼갤 때는 에픽 하나에 다 넣지 않고 결과물 단위로 에픽을 나눈다.
+- 로드맵 일인데 맞는 에픽이 없으면 (확인 · 연락 같은 한두 개짜리) 에픽을 억지로 만들지 않고 개별 태스크로: `roadmapId` 만 넣는다 (`listRoadmaps`). 에픽이 있으면 로드맵은 에픽을 따라가니 `roadmapId` 를 함께 보내지 않는다 · 에픽에서 빼서 로드맵에 바로 = `updateTask { taskId, epicId: null, roadmapId }`.
 
 ## 조회 — "내 할 일 뭐 있어" · "홍길동 할 일" · "이번 주 마감" · "가나 건 뭐 있어"
-- `listTasks { mine?, assigneeIds?, dueWithinDays?, customer?, status? }` → 한 줄씩 `키 제목 (마감)`. 내 것 = `mine: true` · 다른 사람 · 여러 명 ("나랑 홍길동") = `listMembers` 의 id 로 `assigneeIds`. 담당 이름은 `listMembers`. 마감으로 묻는 조회 ("이번 주 마감") 는 결과에서 `status: done` 을 뺀다 (끝낸 일도 계획 마감이 남는다).
+- `listTasks { mine?, assigneeIds?, dueWithinDays?, customer?, status?, roadmapId? }` → 한 줄씩 `키 제목 (마감)`. 내 것 = `mine: true` · 다른 사람 · 여러 명 ("나랑 홍길동") = `listMembers` 의 id 로 `assigneeIds`. 담당 이름은 `listMembers`. 마감으로 묻는 조회 ("이번 주 마감") 는 결과에서 `status: done` 을 뺀다 (끝낸 일도 계획 마감이 남는다).
 
 ## 수정 — "HQ-12 마감 다음 주 금요일로" · "담당 철수로" · "제목 바꿔"
 1. `getTaskByKey { key: "HQ-0012" }` → 바뀔 값 한 줄 확인 (설명을 바꾸면 그 아래에 새 설명 본문) → `updateTask { taskId, <바꿀 필드만> }` (`null` = 비움 · 마감을 넣으면 마감 미정이 풀린다).

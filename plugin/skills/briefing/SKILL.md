@@ -12,9 +12,9 @@ description: hq 의 오늘 할 일 · 지난 일 · 알림 · 팀 진행을 모�
    1. **오늘 일정** (`todayEvents`) — `시각 제목 (장소)` · 종일 = "종일" · `null` = "회사 캘린더 연결 안 됨".
    2. **지난 일** (`overdue`) — 오래 지난 것 먼저 · "N일 지남" (`daysOverdue`) · 상태가 `review` 면 "(검토 중)".
    3. **오늘 마감** (`dueToday`).
-   4. **확인 요청** (`requests` — 나에게 온 것) — `보낸 사람: "요청 앞부분" — 키 제목 (N일 전)`.
+   4. **확인 요청** (`requests` — 나에게 온 것) — `보낸 사람: "요청 앞부분" — 키 제목 (N일 전)` · `task` 가 null 이면 키 제목 대신 「태스크 없이 온 요청」.
    5. **날짜 미정** (`undated` — 마감 없는 내 태스크) — 5개까지 + "N개 더".
-   6. **알림 N건** (`alerts` — 안 읽은 것) — 종류별 건수 한 줄: `assigned` 새 배정 · `status_changed` 상태 변경 (`status` = 바뀐 상태) · `comment` 새 댓글 · `request_done` 확인함 (0 이면 생략 · `comment_request` 는 4번과 겹치니 세지 않는다).
+   6. **알림 N건** (`alerts` — 안 읽은 것) — 종류별 건수 한 줄: `assigned` 새 배정 · `status_changed` 상태 변경 (`status` = 바뀐 상태) · `comment` 새 댓글 · `request_done` 확인함 (`task` 가 null = 태스크 없이 보낸 요청의 알림 · `requestId` = 그 요청 · 0 이면 생략 · `comment_request` 는 4번과 겹치니 세지 않는다).
 2. 총평 한 줄 — `todayCount` = 지난 일 + 오늘 마감 + 확인 요청 ("오늘 볼 것 4건 — 6일 지난 계약서 보완이 가장 급합니다").
 3. 액션 2~3개 제안 — 사용자가 고른 뒤 실행:
    - 지난 일 · 오늘 마감 → `changeTaskStatus` done 또는 `updateTask { dueDate }`

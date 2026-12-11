@@ -32,8 +32,8 @@ description: hq 태스크를 만들고 조회하고 고치고 댓글 · 확인 �
 - 따옴표로 준 문장 = 한 글자도 바꾸지 않고 바로: `getTaskByKey` → `addComment { taskId, body }` (만든 사람 · 담당에게 알림).
 - 요지만 말했으면 = `getTaskByKey` (제목 · 설명이 맥락) → § 글 쓰기대로 쓴 본문을 보이고 "이렇게 달까요?" → 좋다고 하면 `addComment` · 고치라고 하면 고친 본문을 다시 보인다.
 
-## 확인 요청 — "HQ-12 대표님한테 확인 요청해 줘 — …" · "확인했다고 해 줘" · "그 요청 태스크로 만들어" · "내가 보낸 요청 확인됐어?"
-- 절차 = `references/확인-요청.md` (먼저 읽는다). 보내기 = `addComment { taskId, body, requestTo, requestDue? }` · 끝내기 셋 = 확인만 `acknowledgeRequest { commentId }` · 답하고 끝내기 `+ reply` · 태스크로 만들기 `createTask { …, fromCommentId }` (§ 만들기 확인 한 줄 거침) · 조회 = `listRequests`.
+## 확인 요청 — "HQ-12 대표님한테 확인 요청해 줘 — …" · "CTO 한테 출장 일정 알려 달라고 요청해 줘" · "확인했다고 해 줘" · "그 요청 태스크로 만들어" · "내가 보낸 요청 확인됐어?"
+- 절차 = `references/확인-요청.md` (먼저 읽는다). 보내기 = 태스크가 있으면 `addComment { taskId, body, requestTo, requestDue? }` · 태스크에 걸리지 않는 부탁이면 `sendRequest { body, requestTo, requestDue? }` (단독 요청 · 대화 답 = `replyRequest`) · 끝내기 셋 = 확인만 `acknowledgeRequest { commentId }` · 답하고 끝내기 `+ reply` · 태스크로 만들기 `createTask { …, fromCommentId }` (§ 만들기 확인 한 줄 거침) · 조회 = `listRequests`.
 
 ## 상태 — "시작했어" · "검토 올렸어" · "끝났어"
 - `changeTaskStatus` doing · review · done. 날짜는 상태가 맞춘다 — 따로 `updateTask` 하지 않는다. 다른 사람이 바꾸면 만든 사람에게 상태 변경 알림이 간다.

@@ -15,17 +15,19 @@ description: hq 의 오늘 할 일 · 지난 일 · 알림 · 팀 진행을 모�
    4. **확인 요청** (`requests` — 나에게 온 것) — `보낸 사람: "요청 앞부분" — 키 제목 (N일 전)` · `task` 가 null 이면 키 제목 대신 「태스크 없이 온 요청」.
    5. **날짜 미정** (`undated` — 마감 없는 내 태스크) — 5개까지 + "N개 더".
    6. **알림 N건** (`alerts` — 안 읽은 것) — 종류별 건수 한 줄: `assigned` 새 배정 · `status_changed` 상태 변경 (`status` = 바뀐 상태) · `comment` 새 댓글 · `request_done` 확인함 (`task` 가 null = 태스크 없이 보낸 요청의 알림 · `requestId` = 그 요청 · 0 이면 생략 · `comment_request` 는 4번과 겹치니 세지 않는다).
+   7. **업무 확인 답 N건** (`workAnswers` — 내가 보낸 업무 확인 질문에 온 답 · 6번 알림에 섞지 않는다) — `Q-0356-2 묶음 제목 · N번 질문 제목 · 답변 완료` (`question_edited` = 「답 고침」) · 비면 줄을 빼고 「없음」 도 쓰지 않는다.
 2. 총평 한 줄 — `todayCount` = 지난 일 + 오늘 마감 + 확인 요청 ("오늘 볼 것 4건 — 6일 지난 계약서 보완이 가장 급합니다").
 3. 액션 2~3개 제안 — 사용자가 고른 뒤 실행:
    - 지난 일 · 오늘 마감 → `changeTaskStatus` done 또는 `updateTask { dueDate }`
    - 확인 요청 (기한 `dueDate` 가 있으면 함께) → 내용을 보여 주고 "확인했음" = `acknowledgeRequest { commentId }` · 일로 넘기면 `task` 스킬의 태스크로 만들기 (`createTask` 의 `fromCommentId`) · 답을 달면 `acknowledgeRequest { commentId, reply }` (`reply` = 따옴표로 준 문장은 그대로 바로 · 요지만 말했으면 「공통 (글)」 대로 쓴 답을 보이고 확인 뒤)
    - 날짜 미정 → 날짜를 묻고 `updateTask { taskId, dueDate }`
+   - 업무 확인 답 → `getQuestionSet { key }` 로 읽어 보인다 (`confirm` 스킬 § 5) · 읽음은 hq 화면에서 그 줄을 열 때 바뀐다 (`markNotificationsRead` 로는 안 바뀐다)
    - 다 봤으면 → `markNotificationsRead { all: true }`
    - 새 일 · 확인 요청 보내기 → `task` 스킬
 4. "팀 진행 어때" → 브리핑 대신 `listEpics` (진행률 · 기간) + `listTasks { status: "doing" }`.
 
 ## 예
-"오늘 뭐 해야 돼" → "오늘 일정: 10:00 주간 회의 / 지난 일: HQ-0042 계약서 보완 (6일 지남) / 오늘 마감: HQ-0051 장비 셋팅 / 확인 요청: 대표 "단가 표 이걸로 맞나요?" — HQ-0050 견적서 보내기 (어제) / 날짜 미정 2 / 알림 3건 (상태 변경 2 · 새 댓글 1) — 오늘 볼 것 3건, 6일 지난 계약서 보완이 가장 급합니다. 단가 표 확인 요청에 답할까요?"
+"오늘 뭐 해야 돼" → "오늘 일정: 10:00 주간 회의 / 지난 일: HQ-0042 계약서 보완 (6일 지남) / 오늘 마감: HQ-0051 장비 셋팅 / 확인 요청: 대표 "단가 표 이걸로 맞나요?" — HQ-0050 견적서 보내기 (어제) / 날짜 미정 2 / 알림 3건 (상태 변경 2 · 새 댓글 1) / 업무 확인 답 1건: Q-0012-1 입고 검수 · 2번 질문 무게 재기 · 답변 완료 — 오늘 볼 것 3건, 6일 지난 계약서 보완이 가장 급합니다. 단가 표 확인 요청에 답할까요?"
 
 ## 규칙
 - 다가오는 것 · 내가 보낸 요청 · 로드맵 · 최근 활동 · 결제는 넣지 않는다 (홈 · `task` · `cost` 스킬). 옛 필드 `dueByToday` · `assigned` · `completed` · `comments` 는 쓰지 않는다 (`alerts` 로).

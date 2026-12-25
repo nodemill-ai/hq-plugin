@@ -27,7 +27,7 @@ description: 고객이 support 창구에서 낸 CS 티켓을 읽고 재현 결�
 ## 4. 태스크 — 재현했거나 하기로 한 티켓
 1. `getSupportTicket` 으로 `id` · `task` · `taskDraft` 를 얻는다. 이어진 `task` 가 있으면 알리고 멈춘다. 사용자가 이을 태스크를 말하지 않았으면 같은 원인의 hq 태스크가 있는지 `search` 로 찾는다.
 2. 있으면 `getTaskByKey` → `linkTicketTask { ticketId, taskId }` 를 묻지 않고 하고 "CS-0012 를 HQ-0042 에 이었어요" 로 알린다. 잇기는 티켓 상태를 바꾸지 않는다 — 작업 중으로 바꿀지는 § 5 로 묻는다.
-3. 없으면 `createTaskFromTicket` — 부르기 전에 한 번에 보인다: 제목 · 사일로 · 담당 · 마감 (빠지면 추천을 채워 "(추천)" 으로 표시 · 담당은 말이 없으면 나 · id 는 `listSilos` · `listMembers { activeOnly: true }`) · 설명 본문 · 티켓을 작업 중으로 바꿀지 (바꾸면 고객에게 메일이 간다 · 안 바꾸면 `toInProgress: false`). 설명은 `taskDraft.description` 에 재현한 순서 · 본 결과 · 환경 (서비스 · 브라우저 · OS — 사용자가 말하지 않은 값은 티켓 `environment`) 을 목록으로 더하고, 초안에 든 고객의 사람 이름 · 연락처는 빼고 뺐다고 적는다. 확인 뒤 부른다.
+3. 없으면 `createTaskFromTicket` — 부르기 전에 한 번에 보인다: 제목 · 사일로 · 담당 · 마감 (빠지면 추천을 채워 "(추천)" 으로 표시 · 담당은 말이 없으면 나 · id 는 `listSilos` · `listMembers { activeOnly: true }`) · 설명 본문 · 티켓을 작업 중으로 바꿀지 (바꾸면 고객에게 메일이 간다 · 안 바꾸면 `toInProgress: false`). 설명은 `taskDraft.description` 에 재현한 순서 · 본 결과 · 환경 (서비스 · 브라우저 · OS — 사용자가 말하지 않은 값은 티켓 `environment`) 을 목록으로 더하고, 설명에 든 고객의 사람 이름 · 연락처 (초안에 있던 것과 대화에서 옮긴 재현 순서에 섞인 것 모두) 는 빼고 뺐다고 적는다. 확인 뒤 부른다.
 4. 보고: `HQ-0042 — 제목 / CS-0012 작업 중` 한 줄.
 
 ## 5. 상태 바꾸기 — "답변 필요로" · "진행 안 함으로" · "확인 요청으로"
